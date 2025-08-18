@@ -82,6 +82,12 @@ struct ContentView: View {
         blue: Double.random(in: 0.3...0.8)
     )
     
+    private let randomColor = Color(
+        red: Double.random(in: 0.3...0.8),
+        green: Double.random(in: 0.3...0.8),
+        blue: Double.random(in: 0.3...0.8)
+    )
+    
     @State private var touchCircles: [TouchCircle] = []
     @State private var animationTimer: Timer?
     
@@ -151,6 +157,7 @@ struct ContentView: View {
                     Text("or should I say loser...")
                         .foregroundColor(.red)
                         .font(.title3)
+                        .bold(true)
                         .fontWeight(.medium)
                         .animation(.bouncy, value: showWinner)
                 }
@@ -342,7 +349,7 @@ struct ContentView: View {
         if showWinner && winner?.id == touch.id {
             return Color.green.opacity(0.9)
         } else {
-            return Color.yellow.opacity(0.8)
+            return randomColor.opacity(0.7)
         }
     }
     
